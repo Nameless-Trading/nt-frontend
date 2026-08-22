@@ -423,13 +423,6 @@ export default function PortfolioHistory() {
                     {formatPercent(summary.benchmark_total_return * 100)}
                   </CardDescription>
                 )}
-              <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-medium text-muted-foreground">
-                {selectedPeriod === "1Y"
-                  ? "For 1 year"
-                  : selectedPeriod === "ALL"
-                    ? "All time"
-                    : `For ${selectedPeriod.toLowerCase()}`}
-              </CardDescription>
             </CardHeader>
           </Card>
 
@@ -455,9 +448,6 @@ export default function PortfolioHistory() {
                   </span>
                 )}
               </CardTitle>
-              <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-medium text-muted-foreground">
-                Expected annual return
-              </CardDescription>
             </CardHeader>
           </Card>
 
@@ -481,9 +471,6 @@ export default function PortfolioHistory() {
                     {formatPercent(summary.benchmark_volatility_ann * 100)}
                   </CardDescription>
                 )}
-              <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-medium text-muted-foreground">
-                Risk measure (std dev)
-              </CardDescription>
             </CardHeader>
           </Card>
 
@@ -506,9 +493,6 @@ export default function PortfolioHistory() {
                     vs benchmark {summary.benchmark_sharpe.toFixed(2)}
                   </CardDescription>
                 )}
-              <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-medium text-muted-foreground">
-                Risk-adjusted return
-              </CardDescription>
             </CardHeader>
           </Card>
         </div>
