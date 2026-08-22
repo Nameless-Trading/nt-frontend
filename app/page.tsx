@@ -47,6 +47,7 @@ export default function PortfolioHistory() {
       benchmark_cumulative_return: number | null;
       value: number;
       timestamp: string;
+      fullDate: string;
     }>
   >([]);
   const [loading, setLoading] = useState(true);
@@ -93,6 +94,12 @@ export default function PortfolioHistory() {
               timeZone: "America/New_York",
               timeZoneName: "short",
             }),
+            fullDate: new Date(snapshot.timestamp).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+              timeZone: "America/New_York",
+            }),
           };
         },
       );
@@ -119,6 +126,7 @@ export default function PortfolioHistory() {
   const periods: Period[] = ["5D", "1M", "6M", "1Y", "ALL"];
 
   const latest = chartData.at(-1);
+  const sinceDate = chartData[0]?.fullDate ?? null;
   const latestValue = latest?.value ?? null;
   const latestReturnDollar = latest?.cumulative_return_dollar ?? null;
   const latestReturnPct = latest?.cumulative_return ?? null;
@@ -180,6 +188,12 @@ export default function PortfolioHistory() {
               );
             })}
           </div>
+
+          {!loading && sinceDate && (
+            <p className="text-[11px] sm:text-xs md:text-sm text-muted-foreground font-medium">
+              Since {sinceDate}
+            </p>
+          )}
         </div>
 
         <Card className="border-4 border-foreground overflow-hidden shadow-none bg-white dark:bg-card">
