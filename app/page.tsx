@@ -51,7 +51,7 @@ export default function PortfolioHistory() {
   >([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedPeriod, setSelectedPeriod] = useState<Period>("5D");
+  const [selectedPeriod, setSelectedPeriod] = useState<Period>("ALL");
   const [hoveredValue, setHoveredValue] = useState<number | null>(null);
   const [, setHoveredDate] = useState<string | null>(null);
   const [hoveredShortDate, setHoveredShortDate] = useState<string | null>(null);
@@ -386,28 +386,30 @@ export default function PortfolioHistory() {
                 {loading ? (
                   <span className="inline-block h-7 sm:h-8 md:h-10 w-20 sm:w-24 md:w-28 animate-pulse bg-muted" />
                 ) : (
-                  <span
-                    className={
-                      summary?.total_return != null && summary.total_return >= 0
-                        ? "text-emerald-600 dark:text-emerald-500"
-                        : "text-red-600 dark:text-red-500"
-                    }
-                  >
-                    {formatPercent(
-                      summary?.total_return != null
-                        ? summary.total_return * 100
-                        : null,
+                  <>
+                    <span
+                      className={
+                        summary?.total_return != null &&
+                        summary.total_return >= 0
+                          ? "text-emerald-600 dark:text-emerald-500"
+                          : "text-red-600 dark:text-red-500"
+                      }
+                    >
+                      {formatPercent(
+                        summary?.total_return != null
+                          ? summary.total_return * 100
+                          : null,
+                      )}
+                    </span>
+                    {summary?.benchmark_total_return != null && (
+                      <span className="text-muted-foreground">
+                        {" | "}
+                        {formatPercent(summary.benchmark_total_return * 100)}
+                      </span>
                     )}
-                  </span>
+                  </>
                 )}
               </CardTitle>
-              {!loading &&
-                summary?.benchmark_total_return != null && (
-                  <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-semibold text-muted-foreground mb-1">
-                    vs benchmark{" "}
-                    {formatPercent(summary.benchmark_total_return * 100)}
-                  </CardDescription>
-                )}
             </CardHeader>
           </Card>
 
@@ -448,20 +450,23 @@ export default function PortfolioHistory() {
                 {loading ? (
                   <span className="inline-block h-7 sm:h-8 md:h-10 w-20 sm:w-24 md:w-28 animate-pulse bg-muted" />
                 ) : (
-                  formatPercent(
-                    summary?.volatility_ann != null
-                      ? summary.volatility_ann * 100
-                      : null,
-                  )
+                  <>
+                    <span>
+                      {formatPercent(
+                        summary?.volatility_ann != null
+                          ? summary.volatility_ann * 100
+                          : null,
+                      )}
+                    </span>
+                    {summary?.benchmark_volatility_ann != null && (
+                      <span className="text-muted-foreground">
+                        {" | "}
+                        {formatPercent(summary.benchmark_volatility_ann * 100)}
+                      </span>
+                    )}
+                  </>
                 )}
               </CardTitle>
-              {!loading &&
-                summary?.benchmark_volatility_ann != null && (
-                  <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-semibold text-muted-foreground mb-1">
-                    vs benchmark{" "}
-                    {formatPercent(summary.benchmark_volatility_ann * 100)}
-                  </CardDescription>
-                )}
             </CardHeader>
           </Card>
 
@@ -474,15 +479,17 @@ export default function PortfolioHistory() {
                 {loading ? (
                   <span className="inline-block h-7 sm:h-8 md:h-10 w-16 sm:w-20 md:w-24 animate-pulse bg-muted" />
                 ) : (
-                  (summary?.sharpe?.toFixed(2) ?? "—")
+                  <>
+                    <span>{summary?.sharpe?.toFixed(2) ?? "—"}</span>
+                    {summary?.benchmark_sharpe != null && (
+                      <span className="text-muted-foreground">
+                        {" | "}
+                        {summary.benchmark_sharpe.toFixed(2)}
+                      </span>
+                    )}
+                  </>
                 )}
               </CardTitle>
-              {!loading &&
-                summary?.benchmark_sharpe != null && (
-                  <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-semibold text-muted-foreground mb-1">
-                    vs benchmark {summary.benchmark_sharpe.toFixed(2)}
-                  </CardDescription>
-                )}
             </CardHeader>
           </Card>
         </div>
