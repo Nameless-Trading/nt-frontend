@@ -36,7 +36,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-type Period = "TODAY" | "5D" | "1M" | "6M" | "1Y" | "ALL";
+type Period = "5D" | "1M" | "6M" | "1Y" | "ALL";
 
 export default function PortfolioHistory() {
   const [chartData, setChartData] = useState<
@@ -116,7 +116,7 @@ export default function PortfolioHistory() {
     fetchData();
   }, [fetchData]);
 
-  const periods: Period[] = ["TODAY", "5D", "1M", "6M", "1Y", "ALL"];
+  const periods: Period[] = ["5D", "1M", "6M", "1Y", "ALL"];
 
   const latest = chartData.at(-1);
   const latestValue = latest?.value ?? null;
@@ -145,8 +145,6 @@ export default function PortfolioHistory() {
   const hoveredChangeAbs = hoveredReturnDollar ?? latestReturnDollar;
   const hoveredChangePct = hoveredReturnPct ?? latestReturnPct;
   const isHoveredPositive = hoveredChangeAbs !== null && hoveredChangeAbs >= 0;
-  const showTime = selectedPeriod === "TODAY";
-  const showBenchmark = selectedPeriod !== "TODAY";
 
   return (
     <div className="flex items-start justify-center min-h-screen overflow-x-hidden bg-background">
@@ -177,17 +175,7 @@ export default function PortfolioHistory() {
                   style={{ borderWidth: "3px" }}
                   title={`Show ${period} period`}
                 >
-                  {period === "TODAY"
-                    ? "Today"
-                    : period === "5D"
-                      ? "5D"
-                      : period === "1M"
-                        ? "1M"
-                        : period === "6M"
-                          ? "6M"
-                          : period === "1Y"
-                            ? "1Y"
-                            : "All"}
+                  {period === "ALL" ? "All" : period}
                 </button>
               );
             })}
@@ -229,8 +217,7 @@ export default function PortfolioHistory() {
                     </span>
                   </div>
                   <span className="text-[10px] sm:text-xs md:text-sm text-muted-foreground font-medium tracking-wide">
-                    {hoveredShortDate ||
-                      (showTime ? latest?.timestamp : latest?.date)}
+                    {hoveredShortDate || latest?.date}
                   </span>
                 </>
               )}
@@ -273,9 +260,7 @@ export default function PortfolioHistory() {
                         const payload = data.activePayload[0]?.payload;
                         setHoveredValue(payload?.value);
                         setHoveredDate(payload?.timestamp);
-                        setHoveredShortDate(
-                          showTime ? payload?.timestamp : payload?.date,
-                        );
+                        setHoveredShortDate(payload?.date);
                         setHoveredReturnDollar(
                           payload?.cumulative_return_dollar,
                         );
@@ -319,7 +304,7 @@ export default function PortfolioHistory() {
                             style={{ borderWidth: "3px" }}
                           >
                             <p className="text-xs text-muted-foreground mb-2 font-medium tracking-wide uppercase">
-                              {showTime ? data.timestamp : data.date}
+                              {data.date}
                             </p>
                             <div className="space-y-1 sm:space-y-1.5">
                               <div className="flex items-center justify-between gap-4">
@@ -336,8 +321,7 @@ export default function PortfolioHistory() {
                                   {formatPercent(data.cumulative_return)}
                                 </span>
                               </div>
-                              {showBenchmark &&
-                                data.benchmark_cumulative_return != null && (
+                              {data.benchmark_cumulative_return != null && (
                                   <div className="flex items-center justify-between gap-4">
                                     <span className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                                       Benchmark
@@ -354,22 +338,20 @@ export default function PortfolioHistory() {
                         );
                       }}
                     />
-                    {showBenchmark && (
-                      <Line
-                        dataKey="benchmark_cumulative_return"
-                        type="monotone"
-                        stroke="var(--muted-foreground)"
-                        strokeWidth={2}
-                        dot={false}
-                        connectNulls
-                        activeDot={{
-                          r: 4,
-                          fill: "var(--muted-foreground)",
-                          stroke: "var(--background)",
-                          strokeWidth: 2,
-                        }}
-                      />
-                    )}
+                    <Line
+                      dataKey="benchmark_cumulative_return"
+                      type="monotone"
+                      stroke="var(--muted-foreground)"
+                      strokeWidth={2}
+                      dot={false}
+                      connectNulls
+                      activeDot={{
+                        r: 4,
+                        fill: "var(--muted-foreground)",
+                        stroke: "var(--background)",
+                        strokeWidth: 2,
+                      }}
+                    />
                     <Line
                       dataKey="cumulative_return"
                       type="monotone"
@@ -420,7 +402,6 @@ export default function PortfolioHistory() {
                 )}
               </CardTitle>
               {!loading &&
-                showBenchmark &&
                 summary?.benchmark_total_return != null && (
                   <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-semibold text-muted-foreground mb-1">
                     vs benchmark{" "}
@@ -475,7 +456,6 @@ export default function PortfolioHistory() {
                 )}
               </CardTitle>
               {!loading &&
-                showBenchmark &&
                 summary?.benchmark_volatility_ann != null && (
                   <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-semibold text-muted-foreground mb-1">
                     vs benchmark{" "}
@@ -498,7 +478,6 @@ export default function PortfolioHistory() {
                 )}
               </CardTitle>
               {!loading &&
-                showBenchmark &&
                 summary?.benchmark_sharpe != null && (
                   <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-semibold text-muted-foreground mb-1">
                     vs benchmark {summary.benchmark_sharpe.toFixed(2)}
