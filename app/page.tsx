@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
 import {
   Card,
@@ -259,7 +259,7 @@ export default function PortfolioHistory() {
                   config={chartConfig}
                   className="w-full h-48 sm:h-56 md:h-64"
                 >
-                  <AreaChart
+                  <LineChart
                     accessibilityLayer
                     data={chartData}
                     margin={{
@@ -290,34 +290,6 @@ export default function PortfolioHistory() {
                       setHoveredReturnPct(null);
                     }}
                   >
-                    <defs>
-                      <linearGradient
-                        id="portfolioGradient"
-                        x1="0"
-                        x2="0"
-                        y1="0"
-                        y2="1"
-                      >
-                        <stop
-                          offset="0%"
-                          stopColor={
-                            isPositive
-                              ? "hsl(142, 76%, 36%)"
-                              : "hsl(0, 72%, 51%)"
-                          }
-                          stopOpacity="0.4"
-                        />
-                        <stop
-                          offset="100%"
-                          stopColor={
-                            isPositive
-                              ? "hsl(142, 76%, 36%)"
-                              : "hsl(0, 72%, 51%)"
-                          }
-                          stopOpacity="0"
-                        />
-                      </linearGradient>
-                    </defs>
                     <CartesianGrid
                       vertical={false}
                       horizontal={true}
@@ -351,13 +323,17 @@ export default function PortfolioHistory() {
                             </p>
                             <div className="space-y-1 sm:space-y-1.5">
                               <div className="flex items-center justify-between gap-4">
-                                <span className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-500">
+                                <span
+                                  className={`text-xs sm:text-sm font-semibold uppercase tracking-wide ${
+                                    isPositive
+                                      ? "text-emerald-600 dark:text-emerald-500"
+                                      : "text-red-600 dark:text-red-500"
+                                  }`}
+                                >
                                   Portfolio
                                 </span>
                                 <span className="text-sm sm:text-base font-mono font-bold">
-                                  {showBenchmark
-                                    ? formatPercent(data.cumulative_return)
-                                    : formatCurrency(data.value)}
+                                  {formatPercent(data.cumulative_return)}
                                 </span>
                               </div>
                               {showBenchmark &&
@@ -379,13 +355,11 @@ export default function PortfolioHistory() {
                       }}
                     />
                     {showBenchmark && (
-                      <Area
+                      <Line
                         dataKey="benchmark_cumulative_return"
                         type="monotone"
-                        fill="none"
                         stroke="hsl(var(--muted-foreground))"
                         strokeWidth={2}
-                        strokeDasharray="5 5"
                         dot={false}
                         connectNulls
                         activeDot={{
@@ -396,10 +370,9 @@ export default function PortfolioHistory() {
                         }}
                       />
                     )}
-                    <Area
-                      dataKey={showBenchmark ? "cumulative_return" : "value"}
+                    <Line
+                      dataKey="cumulative_return"
                       type="monotone"
-                      fill="url(#portfolioGradient)"
                       stroke={
                         isPositive ? "hsl(142, 76%, 36%)" : "hsl(0, 72%, 51%)"
                       }
@@ -414,7 +387,7 @@ export default function PortfolioHistory() {
                         strokeWidth: 3,
                       }}
                     />
-                  </AreaChart>
+                  </LineChart>
                 </ChartContainer>
               </div>
             )}
