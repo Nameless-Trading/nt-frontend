@@ -294,7 +294,7 @@ export default function PortfolioHistory() {
                       vertical={false}
                       horizontal={true}
                       strokeOpacity={0.08}
-                      stroke="hsl(var(--foreground))"
+                      stroke="var(--foreground)"
                     />
                     <XAxis
                       dataKey="date"
@@ -305,7 +305,7 @@ export default function PortfolioHistory() {
                     <YAxis hide domain={["auto", "auto"]} />
                     <ChartTooltip
                       cursor={{
-                        stroke: "hsl(var(--muted-foreground))",
+                        stroke: "var(--muted-foreground)",
                         strokeWidth: 2,
                         strokeOpacity: 0.3,
                       }}
@@ -358,14 +358,14 @@ export default function PortfolioHistory() {
                       <Line
                         dataKey="benchmark_cumulative_return"
                         type="monotone"
-                        stroke="hsl(var(--muted-foreground))"
+                        stroke="var(--muted-foreground)"
                         strokeWidth={2}
                         dot={false}
                         connectNulls
                         activeDot={{
                           r: 4,
-                          fill: "hsl(var(--muted-foreground))",
-                          stroke: "hsl(var(--background))",
+                          fill: "var(--muted-foreground)",
+                          stroke: "var(--background)",
                           strokeWidth: 2,
                         }}
                       />
@@ -383,7 +383,7 @@ export default function PortfolioHistory() {
                         fill: isPositive
                           ? "hsl(142, 76%, 36%)"
                           : "hsl(0, 72%, 51%)",
-                        stroke: "hsl(var(--background))",
+                        stroke: "var(--background)",
                         strokeWidth: 3,
                       }}
                     />
