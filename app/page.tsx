@@ -422,20 +422,28 @@ export default function PortfolioHistory() {
                 {loading ? (
                   <span className="inline-block h-7 sm:h-8 md:h-10 w-20 sm:w-24 md:w-28 animate-pulse bg-muted" />
                 ) : (
-                  <span
-                    className={
-                      summary?.mean_return_ann != null &&
-                      summary.mean_return_ann >= 0
-                        ? "text-emerald-600 dark:text-emerald-500"
-                        : "text-red-600 dark:text-red-500"
-                    }
-                  >
-                    {formatPercent(
-                      summary?.mean_return_ann != null
-                        ? summary.mean_return_ann * 100
-                        : null,
+                  <>
+                    <span
+                      className={
+                        summary?.mean_return_ann != null &&
+                        summary.mean_return_ann >= 0
+                          ? "text-emerald-600 dark:text-emerald-500"
+                          : "text-red-600 dark:text-red-500"
+                      }
+                    >
+                      {formatPercent(
+                        summary?.mean_return_ann != null
+                          ? summary.mean_return_ann * 100
+                          : null,
+                      )}
+                    </span>
+                    {summary?.benchmark_mean_return_ann != null && (
+                      <span className="text-muted-foreground">
+                        {" | "}
+                        {formatPercent(summary.benchmark_mean_return_ann * 100)}
+                      </span>
                     )}
-                  </span>
+                  </>
                 )}
               </CardTitle>
             </CardHeader>
