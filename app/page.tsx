@@ -44,6 +44,7 @@ export default function PortfolioHistory() {
       date: string;
       cumulative_return: number;
       cumulative_return_dollar: number;
+      benchmark_cumulative_return: number | null;
       value: number;
       timestamp: string;
     }>
@@ -78,6 +79,10 @@ export default function PortfolioHistory() {
             }),
             cumulative_return: snapshot.cumulative_return * 100,
             cumulative_return_dollar: snapshot.cumulative_return_dollar,
+            benchmark_cumulative_return:
+              snapshot.benchmark_cumulative_return != null
+                ? snapshot.benchmark_cumulative_return * 100
+                : null,
             value: snapshot.value,
             timestamp: new Date(snapshot.timestamp).toLocaleString("en-US", {
               month: "short",
@@ -141,6 +146,7 @@ export default function PortfolioHistory() {
   const hoveredChangePct = hoveredReturnPct ?? latestReturnPct;
   const isHoveredPositive = hoveredChangeAbs !== null && hoveredChangeAbs >= 0;
   const showTime = ["TODAY", "5D", "1M"].includes(selectedPeriod);
+  const showBenchmark = selectedPeriod !== "TODAY";
 
   return (
     <div className="flex items-start justify-center min-h-screen overflow-x-hidden bg-background">
@@ -349,16 +355,49 @@ export default function PortfolioHistory() {
                                   Portfolio
                                 </span>
                                 <span className="text-sm sm:text-base font-mono font-bold">
-                                  {formatCurrency(data.value)}
+                                  {showBenchmark
+                                    ? formatPercent(data.cumulative_return)
+                                    : formatCurrency(data.value)}
                                 </span>
                               </div>
+                              {showBenchmark &&
+                                data.benchmark_cumulative_return != null && (
+                                  <div className="flex items-center justify-between gap-4">
+                                    <span className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                                      Benchmark
+                                    </span>
+                                    <span className="text-sm sm:text-base font-mono font-bold text-muted-foreground">
+                                      {formatPercent(
+                                        data.benchmark_cumulative_return,
+                                      )}
+                                    </span>
+                                  </div>
+                                )}
                             </div>
                           </div>
                         );
                       }}
                     />
+                    {showBenchmark && (
+                      <Area
+                        dataKey="benchmark_cumulative_return"
+                        type="monotone"
+                        fill="none"
+                        stroke="hsl(var(--muted-foreground))"
+                        strokeWidth={2}
+                        strokeDasharray="5 5"
+                        dot={false}
+                        connectNulls
+                        activeDot={{
+                          r: 4,
+                          fill: "hsl(var(--muted-foreground))",
+                          stroke: "hsl(var(--background))",
+                          strokeWidth: 2,
+                        }}
+                      />
+                    )}
                     <Area
-                      dataKey="value"
+                      dataKey={showBenchmark ? "cumulative_return" : "value"}
                       type="monotone"
                       fill="url(#portfolioGradient)"
                       stroke={
@@ -403,6 +442,14 @@ export default function PortfolioHistory() {
                   </span>
                 )}
               </CardTitle>
+              {!loading &&
+                showBenchmark &&
+                summary?.benchmark_total_return != null && (
+                  <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-semibold text-muted-foreground mb-1">
+                    vs benchmark{" "}
+                    {formatPercent(summary.benchmark_total_return * 100)}
+                  </CardDescription>
+                )}
               <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-medium text-muted-foreground">
                 {selectedPeriod === "1Y"
                   ? "For 1 year"
@@ -453,6 +500,14 @@ export default function PortfolioHistory() {
                   formatPercent(summary ? summary.volatility_ann * 100 : null)
                 )}
               </CardTitle>
+              {!loading &&
+                showBenchmark &&
+                summary?.benchmark_volatility_ann != null && (
+                  <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-semibold text-muted-foreground mb-1">
+                    vs benchmark{" "}
+                    {formatPercent(summary.benchmark_volatility_ann * 100)}
+                  </CardDescription>
+                )}
               <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-medium text-muted-foreground">
                 Risk measure (std dev)
               </CardDescription>
@@ -471,6 +526,13 @@ export default function PortfolioHistory() {
                   (summary?.sharpe?.toFixed(2) ?? "—")
                 )}
               </CardTitle>
+              {!loading &&
+                showBenchmark &&
+                summary?.benchmark_sharpe != null && (
+                  <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-semibold text-muted-foreground mb-1">
+                    vs benchmark {summary.benchmark_sharpe.toFixed(2)}
+                  </CardDescription>
+                )}
               <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-medium text-muted-foreground">
                 Risk-adjusted return
               </CardDescription>

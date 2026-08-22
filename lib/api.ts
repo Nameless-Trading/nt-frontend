@@ -5,6 +5,7 @@ export interface PortfolioSnapshot {
     cumulative_return: number;
     return_dollar: number;
     cumulative_return_dollar: number;
+    benchmark_cumulative_return: number | null;
 }
 
 export interface PortfolioSummary {
@@ -13,6 +14,10 @@ export interface PortfolioSummary {
     mean_return_ann: number;
     volatility_ann: number;
     sharpe: number;
+    benchmark_total_return: number | null;
+    benchmark_mean_return_ann: number | null;
+    benchmark_volatility_ann: number | null;
+    benchmark_sharpe: number | null;
 }
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:8000';
