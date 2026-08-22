@@ -9,11 +9,11 @@ export interface PortfolioSnapshot {
 }
 
 export interface PortfolioSummary {
-    total_return: number;
-    total_return_dollar: number;
-    mean_return_ann: number;
-    volatility_ann: number;
-    sharpe: number;
+    total_return: number | null;
+    total_return_dollar: number | null;
+    mean_return_ann: number | null;
+    volatility_ann: number | null;
+    sharpe: number | null;
     benchmark_total_return: number | null;
     benchmark_mean_return_ann: number | null;
     benchmark_volatility_ann: number | null;
