@@ -20,6 +20,29 @@ export interface PortfolioSummary {
     benchmark_sharpe: number | null;
 }
 
+export interface SignalMetrics {
+    value: number | null;
+    score: number | null;
+    alpha: number | null;
+}
+
+export interface SecurityRow {
+    ticker: string;
+    price: number | null;
+    return_1d: number | null;
+    return_5d: number | null;
+    return_1m: number | null;
+    idio_vol: number | null;
+    weight: number | null;
+    signals: Record<string, SignalMetrics>;
+}
+
+export interface SecuritiesResponse {
+    date: string;
+    signals: string[];
+    rows: SecurityRow[];
+}
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:8000';
 
 export async function getPortfolioHistory(period: string): Promise<PortfolioSnapshot[]> {
@@ -43,5 +66,31 @@ export async function getPortfolioSummary(period: string): Promise<PortfolioSumm
     }
 
     const data: PortfolioSummary = await response.json();
+    return data;
+}
+
+export async function getSecuritiesDates(): Promise<string[]> {
+    const url = `${API_BASE_URL}/securities/dates`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch securities dates: ${response.statusText}`);
+    }
+
+    const data: string[] = await response.json();
+    return data;
+}
+
+export async function getSecurities(date?: string): Promise<SecuritiesResponse> {
+    const url = date
+        ? `${API_BASE_URL}/securities?date=${date}`
+        : `${API_BASE_URL}/securities`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch securities: ${response.statusText}`);
+    }
+
+    const data: SecuritiesResponse = await response.json();
     return data;
 }

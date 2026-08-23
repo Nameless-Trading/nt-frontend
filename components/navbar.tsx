@@ -7,6 +7,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 const PAGES = [
   { label: "Dashboard", href: "/" },
+  { label: "Universe", href: "/securities" },
   { label: "Philosophy", href: "/philosophy" },
 ];
 
