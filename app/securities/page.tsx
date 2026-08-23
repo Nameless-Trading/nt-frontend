@@ -111,12 +111,36 @@ function buildColumns(rows: SecurityRow[], signals: string[]): Column[] {
       scale: "sequential",
     },
     {
+      key: "historical_beta",
+      label: "Hist β",
+      short: "Hist β",
+      accessor: (r) => r.historical_beta,
+      kind: "num",
+      scale: "sequential",
+    },
+    {
+      key: "predicted_beta",
+      label: "Pred β",
+      short: "Pred β",
+      accessor: (r) => r.predicted_beta,
+      kind: "num",
+      scale: "sequential",
+    },
+    {
       key: "weight",
       label: "Weight",
       short: "Weight",
       accessor: (r) => r.weight,
       kind: "pct",
       scale: "diverging",
+    },
+    {
+      key: "benchmark_weight",
+      label: "Bench Wt",
+      short: "Bench Wt",
+      accessor: (r) => r.benchmark_weight,
+      kind: "pct",
+      scale: "sequential",
     },
   );
 

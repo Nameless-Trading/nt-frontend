@@ -33,7 +33,10 @@ export interface SecurityRow {
     return_5d: number | null;
     return_1m: number | null;
     idio_vol: number | null;
+    historical_beta: number | null;
+    predicted_beta: number | null;
     weight: number | null;
+    benchmark_weight: number | null;
     signals: Record<string, SignalMetrics>;
 }
 
