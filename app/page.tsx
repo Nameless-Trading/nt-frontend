@@ -396,7 +396,7 @@ export default function PortfolioHistory() {
               <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-bold uppercase tracking-wide text-muted-foreground mb-2">
                 Total Return
               </CardDescription>
-              <CardTitle className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-mono mb-1.5">
+              <CardTitle className="flex flex-col items-start text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-mono mb-1.5">
                 {loading ? (
                   <span className="inline-block h-7 sm:h-8 md:h-10 w-20 sm:w-24 md:w-28 animate-pulse bg-muted" />
                 ) : (
@@ -416,8 +416,10 @@ export default function PortfolioHistory() {
                       )}
                     </span>
                     {summary?.benchmark_total_return != null && (
-                      <span className="text-muted-foreground">
-                        {" | "}
+                      <span className="flex items-baseline gap-1.5 text-sm sm:text-base md:text-lg text-muted-foreground mt-1.5">
+                        <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide">
+                          Bench
+                        </span>
                         {formatPercent(summary.benchmark_total_return * 100)}
                       </span>
                     )}
@@ -432,7 +434,7 @@ export default function PortfolioHistory() {
               <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-bold uppercase tracking-wide text-muted-foreground mb-2">
                 Annualized Mean Return
               </CardDescription>
-              <CardTitle className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-mono mb-1.5">
+              <CardTitle className="flex flex-col items-start text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-mono mb-1.5">
                 {loading ? (
                   <span className="inline-block h-7 sm:h-8 md:h-10 w-20 sm:w-24 md:w-28 animate-pulse bg-muted" />
                 ) : (
@@ -452,8 +454,10 @@ export default function PortfolioHistory() {
                       )}
                     </span>
                     {summary?.benchmark_mean_return_ann != null && (
-                      <span className="text-muted-foreground">
-                        {" | "}
+                      <span className="flex items-baseline gap-1.5 text-sm sm:text-base md:text-lg text-muted-foreground mt-1.5">
+                        <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide">
+                          Bench
+                        </span>
                         {formatPercent(summary.benchmark_mean_return_ann * 100)}
                       </span>
                     )}
@@ -468,7 +472,7 @@ export default function PortfolioHistory() {
               <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-bold uppercase tracking-wide text-muted-foreground mb-2">
                 Annualized Volatility
               </CardDescription>
-              <CardTitle className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-mono mb-1.5">
+              <CardTitle className="flex flex-col items-start text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-mono mb-1.5">
                 {loading ? (
                   <span className="inline-block h-7 sm:h-8 md:h-10 w-20 sm:w-24 md:w-28 animate-pulse bg-muted" />
                 ) : (
@@ -481,8 +485,10 @@ export default function PortfolioHistory() {
                       )}
                     </span>
                     {summary?.benchmark_volatility_ann != null && (
-                      <span className="text-muted-foreground">
-                        {" | "}
+                      <span className="flex items-baseline gap-1.5 text-sm sm:text-base md:text-lg text-muted-foreground mt-1.5">
+                        <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide">
+                          Bench
+                        </span>
                         {formatPercent(summary.benchmark_volatility_ann * 100)}
                       </span>
                     )}
@@ -497,15 +503,17 @@ export default function PortfolioHistory() {
               <CardDescription className="text-[9px] sm:text-[10px] md:text-xs font-bold uppercase tracking-wide text-muted-foreground mb-2">
                 Annualized Sharpe
               </CardDescription>
-              <CardTitle className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-mono mb-1.5">
+              <CardTitle className="flex flex-col items-start text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-mono mb-1.5">
                 {loading ? (
                   <span className="inline-block h-7 sm:h-8 md:h-10 w-16 sm:w-20 md:w-24 animate-pulse bg-muted" />
                 ) : (
                   <>
                     <span>{summary?.sharpe?.toFixed(2) ?? "—"}</span>
                     {summary?.benchmark_sharpe != null && (
-                      <span className="text-muted-foreground">
-                        {" | "}
+                      <span className="flex items-baseline gap-1.5 text-sm sm:text-base md:text-lg text-muted-foreground mt-1.5">
+                        <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide">
+                          Bench
+                        </span>
                         {summary.benchmark_sharpe.toFixed(2)}
                       </span>
                     )}
