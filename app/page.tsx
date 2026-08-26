@@ -21,6 +21,7 @@ import {
   type PortfolioSnapshot,
   type PortfolioSummary,
 } from "@/lib/api";
+import { parseTimestamp } from "@/lib/utils";
 
 const chartConfig = {
   value: {
@@ -73,7 +74,7 @@ export default function PortfolioHistory() {
       const transformedData = portfolioData.map(
         (snapshot: PortfolioSnapshot) => {
           return {
-            date: new Date(snapshot.timestamp).toLocaleDateString("en-US", {
+            date: parseTimestamp(snapshot.timestamp).toLocaleDateString("en-US", {
               month: "short",
               day: "numeric",
               timeZone: "America/New_York",
@@ -85,7 +86,7 @@ export default function PortfolioHistory() {
                 ? snapshot.benchmark_cumulative_return * 100
                 : null,
             value: snapshot.value,
-            timestamp: new Date(snapshot.timestamp).toLocaleString("en-US", {
+            timestamp: parseTimestamp(snapshot.timestamp).toLocaleString("en-US", {
               month: "short",
               day: "numeric",
               year: "numeric",
@@ -94,7 +95,7 @@ export default function PortfolioHistory() {
               timeZone: "America/New_York",
               timeZoneName: "short",
             }),
-            fullDate: new Date(snapshot.timestamp).toLocaleDateString("en-US", {
+            fullDate: parseTimestamp(snapshot.timestamp).toLocaleDateString("en-US", {
               month: "short",
               day: "numeric",
               year: "numeric",
