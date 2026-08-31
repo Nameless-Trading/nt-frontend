@@ -46,7 +46,10 @@ export interface SecuritiesResponse {
     rows: SecurityRow[];
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:8000';
+// Same-origin path: the browser fetches /api/* from this app, and Next.js
+// proxies it to the backend server-side (see next.config.ts rewrites). Keeping
+// requests same-origin avoids cross-site fetch failures in iOS Safari.
+const API_BASE_URL = '/api';
 
 export async function getPortfolioHistory(period: string): Promise<PortfolioSnapshot[]> {
     const url = `${API_BASE_URL}/portfolio_history/${period}`;
