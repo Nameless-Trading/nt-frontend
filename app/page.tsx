@@ -37,7 +37,8 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-type Period = "5D" | "1M" | "6M" | "1Y" | "ALL";
+// The project has ended, so shorter trailing windows would only empty out.
+const PERIOD = "ALL";
 
 export default function PortfolioHistory() {
   const [chartData, setChartData] = useState<
@@ -53,7 +54,6 @@ export default function PortfolioHistory() {
   >([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedPeriod, setSelectedPeriod] = useState<Period>("ALL");
   const [hoveredValue, setHoveredValue] = useState<number | null>(null);
   const [, setHoveredDate] = useState<string | null>(null);
   const [hoveredShortDate, setHoveredShortDate] = useState<string | null>(null);
@@ -67,8 +67,8 @@ export default function PortfolioHistory() {
     try {
       setLoading(true);
       const [portfolioData, summaryData] = await Promise.all([
-        getPortfolioHistory(selectedPeriod),
-        getPortfolioSummary(selectedPeriod),
+        getPortfolioHistory(PERIOD),
+        getPortfolioSummary(PERIOD),
       ]);
 
       const transformedData = portfolioData.map(
@@ -118,13 +118,11 @@ export default function PortfolioHistory() {
     } finally {
       setLoading(false);
     }
-  }, [selectedPeriod]);
+  }, []);
 
   useEffect(() => {
     fetchData();
   }, [fetchData]);
-
-  const periods: Period[] = ["5D", "1M", "6M", "1Y", "ALL"];
 
   const latest = chartData.at(-1);
   const sinceDate = chartData[0]?.fullDate ?? null;
@@ -161,33 +159,11 @@ export default function PortfolioHistory() {
         <div className="flex flex-col gap-3 mb-4 sm:mb-5">
           <div className="flex flex-col gap-2">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
-              Live Performance
+              Historical Performance
             </h1>
             <p className="text-sm sm:text-base md:text-lg text-muted-foreground font-medium">
-              Real-time strategy metrics and returns
+              Strategy metrics and returns over the life of the project
             </p>
-          </div>
-
-          <div className="flex flex-wrap justify-start items-center gap-2">
-            {periods.map((period) => {
-              const active = selectedPeriod === period;
-              return (
-                <button
-                  key={period}
-                  onClick={() => setSelectedPeriod(period)}
-                  disabled={loading}
-                  className={`px-3 sm:px-4 md:px-5 py-1.5 sm:py-2 md:py-2.5 text-[11px] sm:text-xs md:text-sm font-bold transition-all ${
-                    active
-                      ? "bg-foreground text-background border-foreground"
-                      : "bg-white dark:bg-card text-foreground border-foreground hover:bg-foreground/5"
-                  } ${loading ? "cursor-not-allowed opacity-50" : ""}`}
-                  style={{ borderWidth: "3px" }}
-                  title={`Show ${period} period`}
-                >
-                  {period === "ALL" ? "All" : period}
-                </button>
-              );
-            })}
           </div>
 
           {!loading && sinceDate && (
